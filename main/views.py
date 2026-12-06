@@ -2,10 +2,10 @@ from django.conf import settings
 from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect
+from django.urls import reverse
 from django.views.generic import FormView, TemplateView, View
 
 import ohapi
-from openhumans.models import OpenHumansMember
 
 from .utils import (
     get_datafiles_with_datatypes, get_datatypes,
@@ -51,9 +51,8 @@ class Index(RedirectPageMixin, TemplateView):
 
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
-        auth_url = OpenHumansMember.get_auth_url()
         context.update({
-            'auth_url': auth_url,
+            'auth_url': reverse('login'),
         })
         return context
 
@@ -110,7 +109,7 @@ class UploadFileView(RedirectPageMixin, TemplateView):
     def get_context_data(self, *args, **kwargs):
         context = super().get_context_data(*args, **kwargs)
         context.update({
-            'auth_url': OpenHumansMember.get_auth_url(),
+            'auth_url': reverse('login'),
             'datatype': self.datatype,
             'oh_direct_upload_url': OH_DIRECT_UPLOAD,
             'oh_direct_upload_complete_url': OH_DIRECT_UPLOAD_COMPLETE_URL,
